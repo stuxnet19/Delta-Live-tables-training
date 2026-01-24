@@ -22,7 +22,7 @@ PARTNER_A:
 PARTNER_B:
   - target: "id_client"
     func: "std_simple_copy"
-    input: "ClientID"
+    input: "ClientID" 
 
   - target: "email"
     func: "std_normalize_text"
