@@ -1,0 +1,32 @@
+COLUMNS:
+  email:
+    # Phase 1 : Nettoyage léger
+    remed_1: "remed_str_clean"
+    remed_1_params: {}
+    
+    # Phase 2 : Forçage (Fallback)
+    remed_2: "remed_email_force_domain"
+    remed_2_params: { "domain": "@default-client.com" }
+
+  age:
+    # Phase 1 : Bornage
+    remed_1: "remed_clip_value"
+    remed_1_params: { "min": 18, "max": 120 }
+    
+    # Pas de Phase 2 (Si bornage échoue, c'est mort)
+    remed_2: null
+
+  montant:
+    # Phase 1 : Valeur Absolue
+    remed_1: "remed_absolute"
+    remed_1_params: {}
+    
+    # Phase 2 : Mise à zéro
+    remed_2: "remed_set_default"
+    remed_2_params: { "val": 0.0 }
+
+  id_client:
+    # Phase 1 : Génération UUID
+    remed_1: "remed_generate_uuid"
+    remed_1_params: {}
+    remed_2: null

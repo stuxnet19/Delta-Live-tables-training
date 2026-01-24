@@ -1,0 +1,38 @@
+PARTNER_A:
+  - target: "id_client"
+    func: "std_regex_extract"
+    input: "Raw_ID"
+    params: { "pattern": "ID-([0-9]+)-FR", "idx": 1 }
+
+  - target: "email"
+    func: "std_normalize_text"
+    input: "Contact_Mail"
+    params: { "case": "lower" }
+
+  - target: "age"
+    func: "std_calc_age"
+    input: "Date_Naissance"
+    params: { "fmt": "dd/MM/yyyy" }
+
+  # --- CORRECTION ICI : "montant" au lieu de "montant_risque" ---
+  - target: "montant"
+    func: "std_cast_double"
+    input: "Mnt_Risque"
+
+PARTNER_B:
+  - target: "id_client"
+    func: "std_simple_copy"
+    input: "ClientID"
+
+  - target: "email"
+    func: "std_normalize_text"
+    input: "Email_Addr"
+    params: { "case": "lower" }
+
+  - target: "age"
+    func: "std_cast_int"
+    input: "Age_Client"
+
+  - target: "montant"
+    func: "std_cast_double"
+    input: "Risk_Value"

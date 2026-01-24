@@ -1,0 +1,17 @@
+# Définition des critères de validité pour chaque colonne
+COLUMNS:
+  email:
+    func: "dq_regex_valid"
+    params: { "pattern": "^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\\.[a-zA-Z0-9-.]+$" }
+
+  age:
+    func: "dq_range"
+    params: { "min": 18, "max": 120 }
+
+  montant:
+    func: "dq_is_positive"
+    params: {}
+
+  id_client:
+    func: "dq_not_null"
+    params: {}
