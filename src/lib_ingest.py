@@ -1,9 +1,5 @@
 from src.registry import register
 
-# =============================================================================
-# SOURCE A : MOCK (Partner A - Sales)
-# Remplace : CSV avec header ligne 3, encodage ISO-8859-1
-# =============================================================================
 @register("ingest_partner_a_sales")
 def ingest_specific_partner_a(spark, path, params):
     """
@@ -19,10 +15,6 @@ def ingest_specific_partner_a(spark, path, params):
         {"Raw_ID": "ERR-ID",    "Contact_Mail": "bad_email",        "Date_Naissance": "01/01/1800", "Mnt_Risque": "100"}
     ])
 
-# =============================================================================
-# SOURCE B : MOCK (Partner B - CRM)
-# Remplace : AutoLoader JSON
-# =============================================================================
 @register("ingest_partner_b_crm")
 def ingest_specific_partner_b(spark, path, params):
     """
@@ -37,10 +29,7 @@ def ingest_specific_partner_b(spark, path, params):
         {"ClientID": "201", "Email_Addr": "TEST@B.COM", "Age_Client": "150", "Risk_Value": "0"}
     ])
 
-# =============================================================================
-# SOURCE C : MOCK (Partner C - Finance)
-# Remplace : Excel Complexe
-# =============================================================================
+
 @register("ingest_partner_c_finance")
 def ingest_specific_partner_c(spark, path, params):
     """
