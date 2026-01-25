@@ -10,6 +10,7 @@ class PipelineEngine:
         self.std_config = self._load_yaml(std_path)
         self.check_config = self._load_yaml(check_path)
         self.remed_config = self._load_yaml(remed_path)
+        self.io_config = self._load_yaml(io_path)
 
     def _load_yaml(self, path):
         with open(path, 'r') as f:
