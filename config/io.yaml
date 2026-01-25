@@ -4,12 +4,19 @@
 BRONZE:
   PARTNER_A:
     table: "raw_sales_partner_a"      # Nom physique de la table
+    schema: "nbellache"
     format: "json"
     
   PARTNER_B:
     table: "raw_crm_partner_b"
+    schema: "nbellache"
     format: "csv"
     
+  PARTNER_C:
+    table: "raw_crm_partner_c"
+    schema: "nbellache"
+    format: "csv"
+
 # =============================================================================
 # COUCHE 2 : STANDARDISATION & PIVOT (SILVER PREP)
 # =============================================================================
@@ -17,15 +24,22 @@ SILVER_PREP:
   STD_A:
     table: "prep_std_partner_a"       # Sortie de la standardisation A
     input: "raw_sales_partner_a"      # Doit correspondre à BRONZE.PARTNER_A.table
+    schema: "nbellache"
   
   STD_B:
     table: "prep_std_partner_b"
     input: "raw_crm_partner_b"
+    schema: "nbellache"
+
+  STD_C:
+    table: "prep_std_partner_c"
+    input: "raw_crm_partner_c"
+    schema: "nbellache"
 
   PIVOT:
     table: "prep_pivot_unified"       # La table pivot
     # inputs: Les tables STD sont déduites dynamiquement dans le code
-
+    schema: "nbellache"
 # =============================================================================
 # COUCHE 3 : QUALITÉ & REMÉDIATION (SILVER QUALITY)
 # =============================================================================
@@ -34,25 +48,27 @@ QUALITY_FLOW:
   CHECK_1:
     table: "dq_calc_v1"
     input: "prep_pivot_unified"       # Lit le Pivot
-
+    schema: "nbellache"
   REMED_1:
     table: "dq_corrected_v1"
     input: "dq_calc_v1"               # Lit le Check 1
-
+    schema: "nbellache"
   # Phase 2
   CHECK_2:
     table: "dq_calc_v2"
     input: "dq_corrected_v1"
-
+    schema: "nbellache"
+  
   REMED_2:
     table: "dq_corrected_v2"
     input: "dq_calc_v2"
-
+    schema: "nbellache"
   # Gate Finale
+  
   CHECK_FINAL:
     table: "dq_calc_final_gate"
     input: "dq_corrected_v2"
-
+    schema: "nbellache"
 # =============================================================================
 # COUCHE 4 : LIVRAISON (GOLD / OUTPUTS)
 # =============================================================================
@@ -60,7 +76,9 @@ OUTPUTS:
   VALID:
     table: "gold_data_validated"      # Données propres
     input: "dq_calc_final_gate"
+    schema: "nbellache"
 
   QUARANTINE:
     table: "gold_quarantine_rejects"  # Rejets
     input: "dq_calc_final_gate"
+    schema: "nbellache"

@@ -3,19 +3,44 @@ from pyspark.sql.functions import col, when, lit
 import src.registry as reg
 
 # Imports pour déclencher les @register
-import src.lib_std, src.lib_check, src.lib_remed
+import src.lib_std, src.lib_check, src.lib_remed , src.lib_ingest
 
 class PipelineEngine:
-    def __init__(self, std_path, check_path, remed_path):
+    def __init__(self, std_path, check_path, remed_path,io_path, ingest_path):
         self.std_config = self._load_yaml(std_path)
         self.check_config = self._load_yaml(check_path)
         self.remed_config = self._load_yaml(remed_path)
         self.io_config = self._load_yaml(io_path)
+        self.ingest_config = self._load_yaml(ingest_path)
 
     def _load_yaml(self, path):
         with open(path, 'r') as f:
             return yaml.safe_load(f)
+    
+    # --- INGESTION ---
+    
+    def ingest_source(self, source_key):
+        # 1. On récupère la config
+        conf = self.ingest_config["SOURCES"].get(source_key)
+        if not conf:
+            raise ValueError(f"Source '{source_key}' non définie dans ingest.yaml")
 
+        # 2. On récupère la fonction Python associée
+        func_name = conf["func"]
+        path = conf["path"]
+        
+        # Note : On peut toujours passer des params depuis le YAML si on veut
+        # garder un peu de flexibilité (ex: changer une année), sinon {}
+        params = conf.get("params", {}) 
+
+        ingest_func = reg.get_func(func_name)
+
+        # 3. On exécute
+        from pyspark.sql import SparkSession
+        spark = SparkSession.builder.getOrCreate()
+        
+        return ingest_func(spark, path, params)
+    
     # --- STANDARDISATION ---
     def apply_std(self, df, partner_key):
         rules = self.std_config.get(partner_key, [])

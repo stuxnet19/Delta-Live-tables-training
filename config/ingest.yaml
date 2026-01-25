@@ -1,0 +1,14 @@
+SOURCES:
+  # ROUTAGE SIMPLE : NOM -> FONCTION
+  
+  PARTNER_A:
+    path: "/mnt/landing/partner_a/sales/"
+    func: "ingest_partner_a_sales"   # Pointe vers def ingest_specific_partner_a
+
+  PARTNER_B:
+    path: "/mnt/landing/partner_b/crm_dump/"
+    func: "ingest_partner_b_crm"     # Pointe vers def ingest_specific_partner_b
+
+  PARTNER_C:
+    path: "/mnt/landing/finance/report.xlsx"
+    func: "ingest_partner_c_finance" # Pointe vers def ingest_specific_partner_c
